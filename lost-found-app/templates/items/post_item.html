@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2 style="margin-bottom:20px;">Post Item</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <!-- TITLE -->
+        <input type="text" name="title" placeholder="Title" required><br><br>
+
+        <!-- DESCRIPTION -->
+        <input type="text" name="description" placeholder="Description" required><br><br>
+        
+        <textarea name="additional_info" placeholder="Additional details (e.g. A block, 2nd floor, A201)"
+        style="margin-top:10px;"></textarea>
+        
+        <!-- CATEGORY + STATUS -->
+        <div style="display:flex; gap:15px; flex-wrap:wrap;">
+
+            <select name="category" required style="flex:1;">
+                <option value="">Select Category</option>
+                <option>Electronics</option>
+                <option>Stationary</option>
+                <option>Wallet</option>
+                <option>Clothing</option>
+                <option>Accessories</option>
+                <option>Others</option>
+            </select>
+
+            <select name="status" style="flex:1;">
+                <option>Lost</option>
+                <option>Found</option>
+            </select>
+
+        </div>
+
+        <br>
+
+        <!-- IMAGE -->
+        <input type="file" name="image"><br><br>
+
+        <!-- LOCATION -->
+        <h4 style="margin-bottom:10px;">📍 Select Location</h4>
+
+        <div style="
+            position: relative;
+            width: 100%;
+        ">
+
+            <img src="{{ url_for('static', filename='assets/campus_map.png') }}" id="map" style="
+                    width: 100%;
+                    height: 65vh;
+                    max-height: 700px;
+                    min-height: 400px;
+                    object-fit: cover;
+                    border-radius: 16px;
+                    cursor: crosshair;
+                    border: 1px solid rgba(255,255,255,0.1);
+                 ">
+
+            <!-- PUSH PIN -->
+            <div id="marker" style="
+                position:absolute;
+                font-size: 28px;
+                display:none;
+                transform: translate(-50%, -100%);
+                pointer-events: none;
+            ">
+                📍
+            </div>
+
+        </div>
+
+        <!-- COORDINATES -->
+        <input type="hidden" name="x" id="x">
+        <input type="hidden" name="y" id="y">
+
+        <!-- INFO -->
+        <p style="font-size:12px; color:#aaa; margin-top:10px;">
+            Click anywhere on the map to mark where the item was lost/found
+        </p>
+
+        <br>
+
+        <!-- SUBMIT -->
+        <button type="submit" style="width:100%; padding:12px;">
+            Submit Item
+        </button>
+
+    </form>
+</div>
+
+<!-- JS -->
+<script>
+    const map = document.getElementById("map");
+    const marker = document.getElementById("marker");
+
+    map.addEventListener("click", function (e) {
+        const rect = map.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        document.getElementById("x").value = x;
+        document.getElementById("y").value = y;
+
+        marker.style.left = x + "px";
+        marker.style.top = y + "px";
+        marker.style.display = "block";
+
+        // small animation
+        marker.style.transform = "translate(-50%, -120%) scale(1.2)";
+        setTimeout(() => {
+            marker.style.transform = "translate(-50%, -100%) scale(1)";
+        }, 150);
+    });
+</script>
+
+{% endblock %}

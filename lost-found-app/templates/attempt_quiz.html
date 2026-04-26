@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="quiz-wrapper">
+
+    <div class="quiz-card">
+
+        <!-- HEADER -->
+        <h2 class="quiz-title">🧠 Verify Ownership</h2>
+        <p class="quiz-subtitle">
+            Answer carefully — this helps confirm rightful ownership
+        </p>
+
+        <!-- FORM -->
+        <form method="POST">
+
+            {% for q in questions %}
+            <div class="question-block">
+                <label>{{ loop.index }}. {{ q }}</label>
+                <input type="text" name="q{{ loop.index0 }}" required>
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">
+                Submit Answers
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- OPTIONAL ANIMATION -->
+    <div class="quiz-side">
+        <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_kyu7xb1v.json" background="transparent"
+            speed="1" style="width: 280px;" loop autoplay>
+        </lottie-player>
+    </div>
+
+</div>
+
+{% endblock %}

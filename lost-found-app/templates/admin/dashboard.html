@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>⚙️ Admin Dashboard</h2>
+
+<!-- ================= USERS ================= -->
+<div class="card">
+    <h3>👥 Users</h3>
+
+    {% for user in users %}
+    <div style="margin-bottom:10px;">
+        <b>{{ user[1] }}</b> ({{ user[2] }}) - {{ user[4] }}
+
+        <form method="POST" action="/admin/delete_user/{{ user[0] }}" style="display:inline;">
+            <button class="btn-delete">Delete</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- ================= ITEMS ================= -->
+<div class="card">
+    <h3>📦 Items</h3>
+
+    {% for item in items %}
+    <div style="margin-bottom:10px;">
+        <b>{{ item[1] }}</b> - {{ item[2] }} ({{ item[3] }})
+
+        <form method="POST" action="/admin/delete_item/{{ item[0] }}" style="display:inline;">
+            <button class="btn-delete">Delete</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

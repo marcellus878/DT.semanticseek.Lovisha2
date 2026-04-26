@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card" style="max-width:600px; margin:auto;">
+    <h2>Edit Item</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <!-- TITLE -->
+        <input type="text" name="title" value="{{ item[2] }}" required><br><br>
+
+        <!-- DESCRIPTION -->
+        <textarea name="description" rows="3" required>{{ item[3] }}</textarea><br><br>
+
+        <!-- CATEGORY -->
+        <label>Category</label><br>
+        <select name="category" required>
+            <option value="Electronics" {{ 'selected' if item[8]=='Electronics' else '' }}>Electronics</option>
+            <option value="Stationary" {{ 'selected' if item[8]=='Stationary' else '' }}>Stationary</option>
+            <option value="Wallet" {{ 'selected' if item[8]=='Wallet' else '' }}>Wallet</option>
+            <option value="Clothing" {{ 'selected' if item[8]=='Clothing' else '' }}>Clothing</option>
+            <option value="Accessories" {{ 'selected' if item[8]=='Accessories' else '' }}>Accessories</option>
+            <option value="Others" {{ 'selected' if item[8]=='Others' else '' }}>Others</option>
+        </select><br><br>
+
+        <!-- STATUS -->
+        <label>Status</label><br>
+        <select name="status">
+            <option value="Lost" {{ 'selected' if item[4]=='Lost' else '' }}>Lost</option>
+            <option value="Found" {{ 'selected' if item[4]=='Found' else '' }}>Found</option>
+            <option value="Claimed" {{ 'selected' if item[4]=='Claimed' else '' }}>Claimed</option>
+            <option value="Returned" {{ 'selected' if item[4]=='Returned' else '' }}>Returned</option>
+        </select><br><br>
+
+        <!-- CURRENT IMAGE -->
+        {% if item[6] %}
+        <p>Current Image:</p>
+        <img src="{{ url_for('static', filename='uploads/' + item[6]) }}"
+            style="width:150px; border-radius:10px;"><br><br>
+        {% endif %}
+
+        <!-- NEW IMAGE -->
+        <label>Change Image (optional)</label><br>
+        <input type="file" name="image"><br><br>
+
+        <button type="submit">Update Item</button>
+
+    </form>
+</div>
+
+{% endblock %}

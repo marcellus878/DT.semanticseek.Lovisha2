@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SemanticSeek</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 🔥 FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- 🔥 LOTTIE SCRIPT -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #0a2540, #000);
+            color: white;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+        }
+
+        .left {
+            max-width: 500px;
+        }
+
+        .left h1 {
+            font-size: 56px;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .left p {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            padding: 14px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .right lottie-player {
+            width: 420px;
+            height: 420px;
+            filter: drop-shadow(0 0 40px rgba(99,102,241,0.4));
+        }
+
+        /* 🔥 MOBILE FIX */
+        @media(max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px;
+            }
+
+            .right lottie-player {
+                width: 300px;
+                height: 300px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="hero">
+
+        <!-- LEFT TEXT -->
+        <div class="left">
+            <h1>SemanticSeek</h1>
+            <p>AI-powered object recognition for lost & found items</p>
+
+            <a href="/login" class="btn">
+                Get Started →
+            </a>
+        </div>
+
+        <!-- RIGHT LOTTIE (OBJECT RECOGNITION STYLE) -->
+        <div class="right">
+
+            <lottie-player
+                src="https://assets2.lottiefiles.com/packages/lf20_49rdyysj.json"
+                background="transparent"
+                speed="1"
+                loop
+                autoplay>
+            </lottie-player>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

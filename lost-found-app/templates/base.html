@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SemanticSeek{% endblock %}</title>
+
+    <!-- 🔥 RESPONSIVE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 🔥 CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+
+    <!-- 🔥 LOTTIE -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+</head>
+
+<body class="dark-bg">
+
+    <!-- 🌌 BACKGROUND GLOW -->
+    <div class="bg-glow"></div>
+
+    <!-- ================= NAVBAR ================= -->
+    {% if not request.path.startswith('/login') and not request.path.startswith('/register') %}
+    <nav class="navbar">
+
+        <!-- LOGO -->
+        <h1 class="logo">
+            <a href="/explore">SemanticSeek</a>
+        </h1>
+
+        <!-- RIGHT SIDE -->
+        <div class="nav-links">
+
+            {% if session.get('username') %}
+
+            <a href="/explore">All Items</a>
+            <a href="/dashboard">My Items</a>
+            <a href="/post">Post Item</a>
+
+            {% if session.get("role") == "admin" %}
+            <a href="/admin" class="admin-link">Admin</a>
+            {% endif %}
+
+            <a href="/inbox" class="inbox-link">
+                Inbox
+                {% if msg_count and msg_count > 0 %}
+                <span class="badge">{{ msg_count }}</span>
+                {% endif %}
+            </a>
+
+            <div class="profile-menu">
+                <button class="profile-btn">
+                    {{ session["name"] }}
+                    {% if session.get("role") == "admin" %}
+                    <span class="admin-tag">(Admin)</span>
+                    {% endif %}
+                </button>
+
+                <div class="dropdown">
+                    <a href="/dashboard">My Items</a>
+                    <a href="/post">Post Item</a>
+
+                    {% if session.get("role") == "admin" %}
+                    <a href="/admin">Admin Panel</a>
+                    {% endif %}
+
+                    <a href="/logout">Logout</a>
+                </div>
+            </div>
+
+            {% else %}
+            <a href="/login">Sign In</a>
+            <a href="/register">Sign Up</a>
+            {% endif %}
+
+        </div>
+    </nav>
+    {% endif %}
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- 🔥 GLOBAL JS -->
+    <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+
+</body>
+
+</html>

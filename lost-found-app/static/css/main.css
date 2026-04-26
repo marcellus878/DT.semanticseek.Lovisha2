@@ -1,0 +1,338 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #111, #000);
+    color: #e5e5e5;
+    line-height: 1.5;
+}
+
+/* ================= MAIN ================= */
+.main-content {
+    padding: 60px 20px;
+    max-width: 750px;
+    /* 🔥 increased for wider layouts */
+    margin: auto;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+
+    background: #0f0f14;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* LOGO */
+.logo a {
+    font-size: 26px;
+    font-weight: 600;
+    color: #7c8cff;
+    text-decoration: none;
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    white-space: nowrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ddd;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+/* ================= INBOX BADGE ================= */
+.inbox-link {
+    position: relative;
+}
+
+.badge {
+    background: #ff3b3b;
+    color: white;
+    font-size: 11px;
+    border-radius: 50%;
+    padding: 2px 6px;
+    position: absolute;
+    top: -6px;
+    right: -10px;
+}
+
+/* ================= PROFILE ================= */
+.profile-menu {
+    position: relative;
+}
+
+.profile-btn {
+    cursor: pointer;
+    color: #ddd;
+    font-size: 14px;
+    background: none;
+    border: none;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: absolute;
+    top: 40px;
+    right: 0;
+
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 10px;
+
+    display: none;
+    min-width: 140px;
+    overflow: hidden;
+}
+
+.dropdown a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: #eee;
+    font-size: 14px;
+}
+
+.dropdown a:hover {
+    background: #222;
+}
+
+.profile-menu:hover .dropdown {
+    display: block;
+}
+
+/* ================= CARD ================= */
+.card {
+    background: #141414;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 30px auto;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    width: 100%;
+    max-width: 1000px;
+    /* 🔥 bigger cards (fix map constraint) */
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px rgba(124, 140, 255, 0.1);
+}
+
+/* ================= HEADINGS ================= */
+h2 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+h4 {
+    font-size: 16px;
+    color: #ccc;
+}
+
+/* ================= ITEM ================= */
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.category {
+    font-size: 12px;
+    color: #00e6c3;
+}
+
+/* IMAGE */
+.card img {
+    margin-top: 20px;
+    border-radius: 12px;
+    max-width: 1500px;
+}
+
+/* TEXT */
+.card p,
+.card span,
+.card div {
+    color: #ddd;
+}
+
+/* STATUS */
+.status {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* ================= BUTTON ================= */
+button {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(124, 140, 255, 0.4);
+}
+
+/* ACTION BUTTONS */
+.item-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-search {
+    background: #00c896;
+}
+
+.btn-edit {
+    background: #4da6ff;
+}
+
+.btn-delete {
+    background: #ff4444;
+}
+
+/* ================= INPUT ================= */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    background: #1a1a1a;
+    color: #ffffff;
+
+    font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #7c8cff;
+    outline: none;
+}
+
+/* ================= ALERT ================= */
+.alert-box {
+    background: #0f1f1b;
+    border: 1px solid #00ffcc;
+    color: #ffffff;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+/* ALERT TEXT */
+.alert-box p,
+.alert-box b,
+.alert-box h3 {
+    color: #ffffff;
+}
+
+/* MATCH COLORS */
+.match.high {
+    color: #00ff88;
+    font-weight: 600;
+}
+
+.match.medium {
+    color: #ffd700;
+    font-weight: 600;
+}
+
+.match.low {
+    color: #ff6666;
+    font-weight: 600;
+}
+
+/* ================= MAP FIX ================= */
+#map {
+    width: 100%;
+    height: 600px;
+    /* 🔥 BIG FIX */
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+/* ================= UTILITIES ================= */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex {
+    display: flex;
+}
+
+.gap {
+    gap: 10px;
+}
+
+.card {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+.main-content {
+    max-width: none !important;
+}
+
+.dark-bg {
+    background: radial-gradient(circle at 20% 40%, #0f2027, #09131a 60%, #000);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* subtle glow */
+.bg-glow {
+    position: fixed;
+    top: -100px;
+    left: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 255, 204, 0.15), transparent);
+    filter: blur(120px);
+    z-index: -1;
+}

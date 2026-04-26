@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 style="margin-bottom:20px;">My Items</h2>
+
+<!-- 🔔 POPUP ALERT -->
+{% if session.get("match_alert") %}
+<script>
+    alert(
+        "🔔 Match Found!\n" +
+        "Item: {{ session['match_alert']['item'] }}\n" +
+        "Confidence: {{ session['match_alert']['score'] }}%"
+    );
+</script>
+{% set _ = session.pop("match_alert") %}
+{% endif %}
+
+<!-- 📦 ITEMS -->
+{% for item in items %}
+<div class="card">
+
+    <!-- HEADER -->
+    <div class="item-header">
+        <div class="item-title">{{ item[2] }}</div>
+        <div class="category">
+            {{ item[8] if item|length > 8 else "N/A" }}
+        </div>
+    </div>
+
+    <!-- IMAGE -->
+    {% if item[6] %}
+    <img src="{{ url_for('static', filename='uploads/' + item[6]) }}" width="150">
+    {% endif %}
+
+    <!-- DESCRIPTION -->
+    <p style="margin-top:10px;">{{ item[3] }}</p>
+
+    <!-- STATUS -->
+    <span class="status">Status: {{ item[4] }}</span><br>
+    <span style="font-size:12px; color:#aaa;">{{ item[5] }}</span>
+
+    <!-- ================= ACTIONS ================= -->
+    <div class="item-actions" style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;">
+
+        <!-- 🔍 SMART MATCH -->
+        {% if item[4] == "Lost" %}
+        <a href="/smart_search/{{ item[0] }}">
+            <button class="btn-search">🔍 Match</button>
+        </a>
+        {% endif %}
+
+        <!-- 🧠 VERIFY OWNERSHIP -->
+        {% if item[4] == "Found" or item[4] == "Claimed" %}
+        <a href="/attempt/{{ item[0] }}">
+            <button class="btn-search">🧠 Verify</button>
+        </a>
+        {% endif %}
+
+        <!-- ✏️ EDIT -->
+        <a href="/items/edit_item/{{ item[0] }}">
+            <button class="btn-edit">✏️ Edit</button>
+        </a>
+
+        <!-- 🗑 DELETE -->
+        <form method="POST" action="/delete_item/{{ item[0] }}">
+            <button class="btn-delete" onclick="return confirm('Delete this item?')">
+                🗑
+            </button>
+        </form>
+
+    </div>
+
+    <!-- ================= STATUS UPDATE ================= -->
+    <form method="POST" action="/update_status/{{ item[0] }}" class="status-form">
+
+        <select name="status">
+            <option value="Lost" {% if item[4]=="Lost" %}selected{% endif %}>Lost</option>
+            <option value="Found" {% if item[4]=="Found" %}selected{% endif %}>Found</option>
+            <option value="Claimed" {% if item[4]=="Claimed" %}selected{% endif %}>Claimed</option>
+            <option value="Returned" {% if item[4]=="Returned" %}selected{% endif %}>Returned</option>
+        </select>
+
+        <button type="submit" style="margin-top:8px;">
+            Update Status
+        </button>
+
+    </form>
+
+</div>
+{% endfor %}
+
+{% endblock %}

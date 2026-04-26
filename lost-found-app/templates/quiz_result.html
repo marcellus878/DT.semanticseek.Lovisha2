@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+
+    <h2>📊 Verification Result</h2>
+
+    <h3>{{ result }}</h3>
+    <p>Score: {{ score }}%</p>
+
+    {% if score >= 75 %}
+    <p style="color:lime;">✔ Ownership Verified</p>
+    {% elif score >= 50 %}
+    <p style="color:orange;">⚠ Needs Manual Review</p>
+    {% else %}
+    <p style="color:red;">❌ Not Verified</p>
+    <a href="/inbox"><button>💬 Contact Finder</button></a>
+    {% endif %}
+
+</div>
+{% endblock %}

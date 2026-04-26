@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="chat-wrapper">
+
+    <div class="chat-container">
+
+        <!-- HEADER -->
+        <div class="chat-header">
+            💬 Chat with {{ other_user }}
+        </div>
+
+        <!-- MESSAGES -->
+        <div class="chat-box" id="chatBox">
+
+            {% if chats %}
+            {% for msg in chats %}
+
+            {% set sender = msg[1] %}
+            {% set message = msg[4] %}
+            {% set time = msg[5] %}
+
+            <div class="message {% if sender == session['username'] %}sent{% else %}received{% endif %}">
+
+                {% if sender != session["username"] %}
+                <div class="sender">{{ sender }}</div>
+                {% endif %}
+
+                <div class="text">{{ message }}</div>
+                <div class="time">{{ time }}</div>
+
+            </div>
+
+            {% endfor %}
+            {% else %}
+            <p class="no-msg">No messages yet</p>
+            {% endif %}
+
+        </div>
+
+        <!-- INPUT -->
+        <form method="POST" class="chat-input">
+            <input type="text" name="message" placeholder="Type a message..." required>
+            <button type="submit">Send</button>
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    var chatBox = document.getElementById("chatBox");
+    chatBox.scrollTop = chatBox.scrollHeight;
+</script>
+
+{% endblock %}

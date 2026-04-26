@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>All Users</h2>
+
+{% for user in users %}
+<div class="card">
+    {{ user[1] }} ({{ user[2] }}) - {{ user[5] }}
+</div>
+{% endfor %}
+
+{% endblock %}

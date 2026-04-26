@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+    <h2 style="color:white;">🔍 Smart Search Results</h2>
+
+    {% if matches and matches|length > 0 %}
+
+    {% for m in matches %}
+
+    {% set item = m[0] %}
+    {% set score = m[1] %}
+    {% set explanation = m[2] %}
+    {% set username = m[3] if m|length > 3 else "Unknown" %}
+
+    <div class="card" style="margin-bottom:20px; padding:15px; background:#1e1e1e; color:white; border-radius:10px;">
+
+        <!-- TITLE -->
+        <h3>{{ item[2] }}</h3>
+
+        <!-- CATEGORY -->
+        <p style="color:#00ffcc;">
+            Category: {{ item[8] if item|length > 8 else "N/A" }}
+        </p>
+
+        <!-- DESCRIPTION -->
+        <p>{{ item[3] }}</p>
+
+        <!-- STATUS -->
+        <p><strong>Status:</strong> {{ item[4] }}</p>
+        <p><strong>Posted:</strong> {{ item[5] }}</p>
+
+        <!-- IMAGE -->
+        {% if item[6] %}
+        <img src="{{ url_for('static', filename='uploads/' + item[6]) }}" style="width:200px; border-radius:10px;">
+        {% endif %}
+
+        <hr>
+
+        <!-- MATCH LABEL -->
+        {% if score >= 80 %}
+        {% set cls = "high" %}
+        {% set label = "HIGH MATCH" %}
+        {% elif score >= 60 %}
+        {% set cls = "medium" %}
+        {% set label = "MEDIUM MATCH" %}
+        {% else %}
+        {% set cls = "low" %}
+        {% set label = "LOW MATCH" %}
+        {% endif %}
+
+        <p class="match {{ cls }}">
+            {{ label }} — {{ score }}%
+        </p>
+
+        <!-- EXPLANATION -->
+        <p class="explanation">
+            💡 {{ explanation }}
+        </p>
+
+        <!-- CHAT -->
+        {% if session.get("username") and session["username"] != username %}
+        <a href="/chat/{{ username }}/{{ item[0] }}">
+            <button style="margin-top:10px;">💬 Chat with Owner</button>
+        </a>
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+    {% else %}
+    <p style="color:white;">No similar items found.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
